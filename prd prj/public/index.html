@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaFinance Pro - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand::before {
+            content: '◼';
+            color: #007bff;
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-item {
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .nav-item a {
+            text-decoration: none;
+            color: #555;
+            padding: 5px 0;
+            transition: color 0.2s, border-bottom 0.2s;
+        }
+        .nav-item.active-dashboard a {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+        }
+        .nav-button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .nav-button:hover {
+            background-color: #0056b3;
+        }
+        .nav-button svg {
+            margin-right: 5px;
+        }
+        .user-icon {
+            margin-left: 20px;
+            font-size: 20px;
+            color: #666;
+        }
+        #logout-btn {
+            background-color: #dc3545;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            color: #666;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .stat-card .label {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .stat-card .value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-card .value .icon {
+            font-size: 24px;
+        }
+        .stat-card.budget .icon { color: #aaa; }
+        .stat-card.spent .icon { color: #dc3545; }
+        .stat-card.remaining .icon { color: #28a745; }
+        .stat-card.burn-rate .icon { color: #ffc107; }
+        .section-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        .section-card-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .budget-progress-bar {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .progress {
+            background-color: #007bff;
+            height: 100%;
+            width: 70%;
+            border-radius: 5px;
+            transition: width 0.5s ease-in-out;
+        }
+        .budget-summary {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+        .budget-summary span {
+            font-weight: 500;
+            color: #333;
+        }
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .expense-item:last-child {
+            border-bottom: none;
+        }
+        .expense-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .expense-details .title {
+            font-weight: 500;
+            color: #333;
+            font-size: 16px;
+        }
+        .expense-details .subtitle {
+            font-size: 13px;
+            color: #777;
+        }
+        .expense-amount {
+            font-weight: 600;
+            font-size: 17px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .expense-status {
+            margin-left: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .expense-status.over { background-color: #f8d7da; color: #dc3545; }
+        .expense-status.under { background-color: #d4edda; color: #28a745; }
+        .expense-status.on-track { background-color: #fff3cd; color: #ffc107; }
+
+        #user-id-display {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+            word-wrap: break-word;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #007bff;
+            animation: spin 1s ease infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Styles for the login form */
+        #login-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f5f7fa;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        #login-form-card {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        #login-form-card .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #login-form-card .logo::before {
+            content: '◼';
+            color: #007bff;
+            margin-right: 8px;
+        }
+        #login-form-card input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.2s;
+        }
+        #login-form-card input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        #login-form-card button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: #007bff;
+            color: #fff;
+        }
+        #login-form-card button:hover {
+            background-color: #0056b3;
+        }
+        #login-form-card .toggle-text {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        #login-form-card .toggle-text a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #login-form-card .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: left;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="login-container">
+        <div id="login-form-card">
+            <div class="logo">CinemaFinance Pro</div>
+            <h2 class="text-2xl font-bold mb-6 text-gray-800" id="form-title">Login</h2>
+            <form id="auth-form">
+                <input type="email" id="email-input" placeholder="Email" required>
+                <input type="password" id="password-input" placeholder="Password" required>
+                <p class="error-message" id="error-msg"></p>
+                <button type="submit" id="auth-btn">Log In</button>
+            </form>
+            <div class="toggle-text">
+                Don't have an account? <a href="#" id="toggle-link">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-container" style="display: none;">
+        <div class="navbar">
+            <div class="navbar-brand">
+                CinemaFinance Pro
+            </div>
+            <div class="navbar-nav">
+                <div class="nav-item active-dashboard"><a href="Dashboard.html">Dashboard</a></div>
+                <div class="nav-item"><a href="Departments.html">Departments</a></div>
+                <div class="nav-item"><a href="Expenses.html">Expenses</a></div>
+                <div class="nav-item"><a href="Reports.html">Reports</a></div>
+                <a href="Expenses.html" class="nav-button add-expense-btn-navbar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                    </svg>
+                    Add Expense
+                </a>
+                <button id="logout-btn">Log Out</button>
+                <div class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="header">
+                <h1>Production Financial Overview</h1>
+                <p>Real-time budget tracking and expense management for your cinema production</p>
+                <div id="user-id-display"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card budget">
+                    <div class="label">Total Budget</div>
+                    <div class="value">
+                        <span id="total-budget-value">$0</span>
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-cash-stack" viewBox="0 0 16 16">
+                                <path d="M14 3H1c-.553 0-1 .448-1 1v8c0 .552.447 1 1 1h13c.553 0 1-.448 1-1V4c0-.552-.447-1-1-1zm-11 0h10v1H3V3zm0 4h10v1H3V7zm0 4h10v1H3v-1zm11 0a1 1 0 0 1 1 1v-1z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card spent">
+                    <div class="label">Total Spent</div>
+                    <div class="value">
+                        <span id="total-spent-value">$0</span>
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-graph-up" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M0 0h1v16H0V0zm1 15h14V1H1v14zM10 5.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0V6.707l-2.646 2.647a.5.5 0 0 1-.708 0L6.5 6.707l-2.146 2.147a.5.5 0 0 1-.708 0l-2-2a.5.5 0 0 1 .708-.708L4.5 8.293l2.146-2.147a.5.5 0 0 1 .708 0L9.5 8.293 12.293 5.5a.5.5 0 0 1 .707 0L14 6.793V5.5z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card remaining">
+                    <div class="label">Remaining</div>
+                    <div class="value">
+                        <span id="total-remaining-value">$0</span>
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-wallet2" viewBox="0 0 16 16">
+                                <path d="M12.136 4.906A1.99 1.99 0 0 0 12.639 4H2.001c-.622 0-1.144.493-1.198 1.11L.5 8.61A.993.993 0 0 0 1 9h14c.162 0 .307-.098.373-.243zM14 4h-2.287l.487.487-.247-.247a1 1 0 0 0-1.414 0L9.753 5.753l-.247.247L9.5 6.5l.247.247-.487.487H2c-.486 0-.883-.397-1-.884L1.001 5c.006-.054.02-.107.039-.158zM1 10.5V11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.5a.5.5 0 0 0-1 0v.5H2v-.5a.5.5 0 0 0-1 0"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card burn-rate">
+                    <div class="label">Burn Rate</div>
+                    <div class="value">
+                        <span id="burn-rate-value">$0</span><span style="font-size: 20px; color: #666;">/day</span>
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+                                <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.933-3-2-4.5C9.5 3.5 8 0 8 0S6.5 3.5 4 6.5C2.933 8 2 9.5 2 11.5c0 3.5 2.686 5.5 6 5.5m0-1.1c-1.664 0-2.5-1.5-2.5-3.5 0-1 .6-1.7 1-2.5C6.5 8.7 7 7.5 7 6c0-1.25.75-2.5 2-3.5 1.25 1 2 2.25 2 3.5 0 1.5.5 2.7 1 3.5.4.8 1 1.5 1 2.5 0 2-1 3.5-2.5 3.5z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-card-header">Budget Progress</div>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Overall production budget utilization</p>
+                <div class="budget-progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+                <div class="budget-summary">
+                    <span id="progress-spent-summary">$0 spent</span>
+                    <span id="progress-percentage">0%</span>
+                    <span id="progress-remaining-summary">$0 remaining</span>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-card-header">Recent Expenses</div>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Latest financial transactions</p>
+                <div id="expenses-list">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        // Firebase SDK imports using the latest versions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, query, where, doc, setDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration - Replace with your own
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGxLNfziHr4S9qB4LK3JBmDI1TTfRxEXg",
+            authDomain: "prd-manage-8f90a.firebaseapp.com",
+            projectId: "prd-manage-8f90a",
+            storageBucket: "prd-manage-8f90a.firebasestorage.app",
+            messagingSenderId: "786298647191",
+            appId: "1:786298647191:web:8b60721582c5531b4c2fd2",
+            measurementId: "G-Y8KBYFBDC4"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // DOM elements for login and dashboard views
+        const loginContainer = document.getElementById('login-container');
+        const dashboardContainer = document.getElementById('dashboard-container');
+        const authForm = document.getElementById('auth-form');
+        const emailInput = document.getElementById('email-input');
+        const passwordInput = document.getElementById('password-input');
+        const authBtn = document.getElementById('auth-btn');
+        const toggleLink = document.getElementById('toggle-link');
+        const formTitle = document.getElementById('form-title');
+        const errorMsg = document.getElementById('error-msg');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        let isLogin = true;
+
+        // --- Authentication Logic ---
+        
+        // Listen for authentication state changes
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in, show dashboard
+                console.log("User is authenticated:", user.email || "Anonymous");
+                loginContainer.style.display = 'none';
+                dashboardContainer.style.display = 'block';
+                document.getElementById("user-id-display").textContent = `User ID: ${user.uid}`;
+                setupFirestoreListeners(db);
+            } else {
+                // User is signed out, show login form
+                console.log("User is not authenticated. Showing login form.");
+                loginContainer.style.display = 'flex';
+                dashboardContainer.style.display = 'none';
+            }
+        });
+
+        // Toggle between login and sign-up form
+        toggleLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            if (isLogin) {
+                formTitle.textContent = 'Login';
+                authBtn.textContent = 'Log In';
+                toggleLink.textContent = 'Sign Up';
+            } else {
+                formTitle.textContent = 'Sign Up';
+                authBtn.textContent = 'Sign Up';
+                toggleLink.textContent = 'Log In';
+            }
+            errorMsg.style.display = 'none';
+        });
+
+        // Handle form submission for login and sign-up
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            const password = passwordInput.value;
+            errorMsg.textContent = '';
+            errorMsg.style.display = 'none';
+
+            try {
+                if (isLogin) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                }
+            } catch (error) {
+                let errorMessage = "An unknown error occurred.";
+                switch (error.code) {
+                    case 'auth/invalid-email':
+                    case 'auth/user-not-found':
+                    case 'auth/wrong-password':
+                        errorMessage = 'Invalid email or password.';
+                        break;
+                    case 'auth/email-already-in-use':
+                        errorMessage = 'This email is already in use. Try logging in.';
+                        break;
+                    case 'auth/weak-password':
+                        errorMessage = 'Password must be at least 6 characters long.';
+                        break;
+                    default:
+                        errorMessage = error.message;
+                        break;
+                }
+                console.error('Authentication error:', error);
+                errorMsg.textContent = errorMessage;
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        // Handle logout
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                console.log("User logged out successfully.");
+            } catch (error) {
+                console.error("Logout failed:", error);
+            }
+        });
+
+        // --- Dashboard Data Logic (Unchanged from original code) ---
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(amount);
+        };
+        
+        const renderExpenses = (expenses) => {
+            const expensesList = document.getElementById("expenses-list");
+            expensesList.innerHTML = '';
+            if (expenses.length === 0) {
+                expensesList.innerHTML = '<p class="text-center text-gray-500">No recent expenses found.</p>';
+                return;
+            }
+            expenses.sort((a, b) => b.timestamp.seconds - a.timestamp.seconds);
+            expenses.forEach(expense => {
+                const expenseItem = document.createElement("div");
+                expenseItem.className = "expense-item";
+                const expenseStatusClass = expense.status === 'over' ? 'over' : expense.status === 'under' ? 'under' : 'on-track';
+                expenseItem.innerHTML = `
+                    <div class="expense-details">
+                        <div class="title">${expense.title}</div>
+                        <div class="subtitle">${expense.subtitle} - ${new Date(expense.timestamp.seconds * 1000).toLocaleDateString()}</div>
+                    </div>
+                    <div class="expense-amount">
+                        ${formatCurrency(expense.amount)}
+                        <span class="expense-status ${expenseStatusClass}">${expense.status}</span>
+                    </div>
+                `;
+                expensesList.appendChild(expenseItem);
+            });
+        };
+
+        function setupFirestoreListeners(db) {
+            const publicFinancialDataPath = `/artifacts/default-app-id/public/data/financialData`;
+            const publicExpensesPath = `/artifacts/default-app-id/public/data/expenses`;
+
+            const dashboardDocRef = doc(db, publicFinancialDataPath, "dashboard");
+            onSnapshot(dashboardDocRef, (docSnap) => {
+                const data = docSnap.exists() ? docSnap.data() : {};
+                const totalBudget = data.totalBudget || 0;
+                const totalSpent = data.totalSpent || 0;
+                const burnRate = data.burnRate || 0;
+                const remaining = totalBudget - totalSpent;
+                const progressPercentage = totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0;
+                document.getElementById("total-budget-value").textContent = formatCurrency(totalBudget);
+                document.getElementById("total-spent-value").textContent = formatCurrency(totalSpent);
+                document.getElementById("total-remaining-value").textContent = formatCurrency(remaining);
+                document.getElementById("burn-rate-value").textContent = `${formatCurrency(burnRate)}/day`;
+                document.getElementById("progress-bar").style.width = `${Math.min(progressPercentage, 100)}%`;
+                document.getElementById("progress-spent-summary").textContent = `${formatCurrency(totalSpent)} spent`;
+                document.getElementById("progress-percentage").textContent = `${Math.round(progressPercentage)}%`;
+                document.getElementById("progress-remaining-summary").textContent = `${formatCurrency(remaining)} remaining`;
+            }, (error) => {
+                console.error("Error listening to dashboard data: ", error);
+                document.getElementById("expenses-list").innerHTML = '<p class="text-center text-red-500 font-semibold">Error: Could not load dashboard data.</p>';
+            });
+
+            const expensesQuery = query(collection(db, publicExpensesPath));
+            onSnapshot(expensesQuery, (querySnapshot) => {
+                const expenses = [];
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    expenses.push({
+                        title: data.title || 'N/A',
+                        subtitle: data.subtitle || 'N/A',
+                        amount: data.amount || 0,
+                        status: data.status || 'on-track',
+                        timestamp: data.timestamp || null
+                    });
+                });
+                renderExpenses(expenses);
+            }, (error) => {
+                console.error("Error listening to expenses data: ", error);
+                document.getElementById("expenses-list").innerHTML = '<p class="text-center text-red-500 font-semibold">Error: Could not load recent expenses.</p>';
+            });
+
+            setDoc(dashboardDocRef, {
+                totalBudget: 2500000,
+                totalSpent: 1750000,
+                burnRate: 85000
+            }, { merge: true }).then(() => {
+                console.log("Sample dashboard data set successfully.");
+            }).catch(error => {
+                console.error("Error setting sample data:", error);
+            });
+        }
+    </script>
+</body>
+</html>

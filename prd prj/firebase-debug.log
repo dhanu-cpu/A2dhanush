@@ -1,0 +1,217 @@
+[debug] [2025-09-15T13:07:16.876Z] ----------------------------------------------------------------------
+[debug] [2025-09-15T13:07:16.879Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\admin\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js emulators:start
+[debug] [2025-09-15T13:07:16.880Z] CLI Version:   14.14.0
+[debug] [2025-09-15T13:07:16.880Z] Platform:      win32
+[debug] [2025-09-15T13:07:16.880Z] Node Version:  v22.17.1
+[debug] [2025-09-15T13:07:16.881Z] Time:          Mon Sep 15 2025 18:37:16 GMT+0530 (India Standard Time)
+[debug] [2025-09-15T13:07:16.881Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-15T13:07:17.219Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-09-15T13:07:17.220Z] > authorizing via signed-in user (dhsastri5@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2025-09-15T13:07:17.234Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-09-15T13:07:17.234Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-09-15T13:07:17.234Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5000}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[warn] !  emulators: It seems that you are running multiple instances of the emulator suite for project prd-manage-8f90a. This may result in unexpected behavior. 
+[debug] [2025-09-15T13:07:17.242Z] [hub] writing locator at C:\Users\admin\AppData\Local\Temp\hub-prd-manage-8f90a.json
+[debug] [2025-09-15T13:07:17.265Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:17.266Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:17.267Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites 
+[debug] [2025-09-15T13:07:19.755Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites 200
+[debug] [2025-09-15T13:07:19.756Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites {"sites":[{"name":"projects/prd-manage-8f90a/sites/prd-manage-8f90a","defaultUrl":"https://prd-manage-8f90a.web.app","type":"DEFAULT_SITE"}]}
+[debug] [2025-09-15T13:07:19.756Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:19.756Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:19.756Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config [none]
+[debug] [2025-09-15T13:07:22.214Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config 200
+[debug] [2025-09-15T13:07:22.215Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config {"projectId":"prd-manage-8f90a","appId":"1:786298647191:web:8b60721582c5531b4c2fd2","storageBucket":"prd-manage-8f90a.firebasestorage.app","apiKey":"AIzaSyBGxLNfziHr4S9qB4LK3JBmDI1TTfRxEXg","authDomain":"prd-manage-8f90a.firebaseapp.com","messagingSenderId":"786298647191","measurementId":"G-Y8KBYFBDC4"}
+[debug] [2025-09-15T13:07:22.227Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:22.228Z] Checked if tokens are valid: true, expires at: 1757945052692
+[debug] [2025-09-15T13:07:22.228Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a [none]
+[debug] [2025-09-15T13:07:23.950Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a 200
+[debug] [2025-09-15T13:07:23.950Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a {"projectId":"prd-manage-8f90a","projectNumber":"786298647191","displayName":"prd manage","name":"projects/prd-manage-8f90a","resources":{"hostingSite":"prd-manage-8f90a"},"state":"ACTIVE","etag":"1_5ce798f9-2e54-4506-b68f-0be4e43ac4b0"}
+[info] i  hosting[prd-manage-8f90a]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] +  hosting[prd-manage-8f90a]: Local server: http://127.0.0.1:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5000\u001b[22m\u001b[24m"}}
+[warn] !  emulators: The Emulator UI is not starting, either because none of the running emulators have a UI component or the Emulator UI cannot determine the Project ID. Pass the --project flag to specify a project. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting, either because none of the running emulators have a UI component or the Emulator UI cannot determine the Project ID. Pass the --project flag to specify a project."}}
+[debug] [2025-09-15T13:07:24.013Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5000 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [15/Sep/2025:13:07:35 +0000] "GET / HTTP/1.1" 200 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [15/Sep/2025:13:07:35 +0000] \"GET / HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [15/Sep/2025:13:07:37 +0000] "GET /favicon.ico HTTP/1.1" 200 - "http://127.0.0.1:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [15/Sep/2025:13:07:37 +0000] \"GET /favicon.ico HTTP/1.1\" 200 - \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [15/Sep/2025:13:07:44 +0000] "GET /Department.html HTTP/1.1" 200 - "http://127.0.0.1:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [15/Sep/2025:13:07:44 +0000] \"GET /Department.html HTTP/1.1\" 200 - \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [15/Sep/2025:13:07:51 +0000] "GET /Expenses.html HTTP/1.1" 200 - "http://127.0.0.1:5000/Department.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [15/Sep/2025:13:07:51 +0000] \"GET /Expenses.html HTTP/1.1\" 200 - \"http://127.0.0.1:5000/Department.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [15/Sep/2025:13:07:58 +0000] "GET /Report.html HTTP/1.1" 200 - "http://127.0.0.1:5000/Expenses.html" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [15/Sep/2025:13:07:58 +0000] \"GET /Report.html HTTP/1.1\" 200 - \"http://127.0.0.1:5000/Expenses.html\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[debug] [2025-09-15T13:14:25.361Z] Received signal SIGHUP 1
+[debug] [2025-09-17T09:29:48.820Z] ----------------------------------------------------------------------
+[debug] [2025-09-17T09:29:48.831Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\admin\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2025-09-17T09:29:48.832Z] CLI Version:   14.14.0
+[debug] [2025-09-17T09:29:48.832Z] Platform:      win32
+[debug] [2025-09-17T09:29:48.832Z] Node Version:  v22.17.1
+[debug] [2025-09-17T09:29:48.833Z] Time:          Wed Sep 17 2025 14:59:48 GMT+0530 (India Standard Time)
+[debug] [2025-09-17T09:29:48.833Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-17T09:29:48.836Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-09-17T09:29:49.214Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-09-17T09:29:49.215Z] > authorizing via signed-in user (dhsastri5@gmail.com)
+[debug] [2025-09-17T09:29:49.215Z] [iam] checking project prd-manage-8f90a for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-09-17T09:29:49.216Z] Checked if tokens are valid: false, expires at: 1757945052692
+[debug] [2025-09-17T09:29:49.216Z] Checked if tokens are valid: false, expires at: 1757945052692
+[debug] [2025-09-17T09:29:49.216Z] > refreshing access token with scopes: []
+[debug] [2025-09-17T09:29:49.219Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-09-17T09:29:49.219Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-17T09:29:55.847Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-09-17T09:29:55.847Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-09-17T09:29:55.864Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions [none]
+[debug] [2025-09-17T09:29:55.864Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions x-goog-quota-user=projects/prd-manage-8f90a
+[debug] [2025-09-17T09:29:55.864Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-09-17T09:29:56.054Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-09-17T09:29:56.055Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-09-17T09:30:37.218Z] *** [apiv2] error from fetch(https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions, {"headers":{},"method":"POST","body":"{\"permissions\":[\"firebase.projects.get\",\"firebasehosting.sites.update\"]}"}): FetchError: request to https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions failed, reason: socket hang up
+[debug] [2025-09-17T09:30:37.219Z] [iam] error while checking permissions, command may fail: Failed to make request to https://cloudresourcemanager.googleapis.com/v1/projects/prd-manage-8f90a:testIamPermissions
+[debug] [2025-09-17T09:30:37.220Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:37.220Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:37.220Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a [none]
+[debug] [2025-09-17T09:30:38.668Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a 200
+[debug] [2025-09-17T09:30:38.668Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a {"projectId":"prd-manage-8f90a","projectNumber":"786298647191","displayName":"prd manage","name":"projects/prd-manage-8f90a","resources":{"hostingSite":"prd-manage-8f90a"},"state":"ACTIVE","etag":"1_5ce798f9-2e54-4506-b68f-0be4e43ac4b0"}
+[info] 
+[info] === Deploying to 'prd-manage-8f90a'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2025-09-17T09:30:38.676Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:38.677Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:38.677Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions [none]
+[debug] [2025-09-17T09:30:38.677Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2025-09-17T09:30:45.039Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions 200
+[debug] [2025-09-17T09:30:45.039Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions {"name":"projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[prd-manage-8f90a]: beginning deploy... 
+[info] i  hosting[prd-manage-8f90a]: found 1 files in public 
+[debug] [2025-09-17T09:30:45.064Z] [hosting] uploading with 200 concurrency
+[debug] [2025-09-17T09:30:45.069Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:45.069Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:45.070Z] [hosting] hash cache [cHVibGlj] stored for 1 files
+[debug] [2025-09-17T09:30:45.070Z] [hosting][hash queue][FINAL] {"max":1,"min":1,"avg":1,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":3}
+[debug] [2025-09-17T09:30:45.070Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6:populateFiles [none]
+[debug] [2025-09-17T09:30:45.070Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6:populateFiles {"files":{"/index.html":"1de29d0390e5cfbb3021321e67acc692a895d581a8dfb66de7c115e39f0dd35e"}}
+[debug] [2025-09-17T09:30:45.981Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6:populateFiles 200
+[debug] [2025-09-17T09:30:45.981Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6:populateFiles {"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/prd-manage-8f90a/versions/f23ffb760db99ea6/files"}
+[debug] [2025-09-17T09:30:45.981Z] [hosting][populate queue][FINAL] {"max":912,"min":912,"avg":912,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":912}
+[debug] [2025-09-17T09:30:45.982Z] [hosting] uploads queued: 0
+[debug] [2025-09-17T09:30:45.982Z] [hosting][upload queue][FINAL] {"max":0,"min":9999999999,"avg":0,"active":0,"complete":0,"success":0,"errored":0,"retried":0,"total":0,"elapsed":1758101445982}
+[info] +  hosting[prd-manage-8f90a]: file upload complete 
+[debug] [2025-09-17T09:30:45.983Z] [hosting] deploy completed after 939ms
+[debug] [2025-09-17T09:30:45.983Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "site": "prd-manage-8f90a"
+    },
+    "version": "projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6"
+  }
+]
+[info] i  hosting[prd-manage-8f90a]: finalizing version... 
+[debug] [2025-09-17T09:30:45.986Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:45.987Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:45.987Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions/f23ffb760db99ea6 updateMask=status%2Cconfig
+[debug] [2025-09-17T09:30:45.987Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions/f23ffb760db99ea6 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]}}
+[debug] [2025-09-17T09:30:49.113Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions/f23ffb760db99ea6 200
+[debug] [2025-09-17T09:30:49.113Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/versions/f23ffb760db99ea6 {"name":"projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-09-17T09:30:41.003484Z","createUser":{"email":"dhsastri5@gmail.com"},"finalizeTime":"2025-09-17T09:30:46.047046Z","finalizeUser":{"email":"dhsastri5@gmail.com"}}
+[debug] [2025-09-17T09:30:49.113Z] [hosting] finalized version for prd-manage-8f90a:[object Object]
+[info] +  hosting[prd-manage-8f90a]: version finalized 
+[info] i  hosting[prd-manage-8f90a]: releasing new version... 
+[debug] [2025-09-17T09:30:49.114Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:49.114Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:30:49.115Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/channels/live/releases versionName=projects%2F786298647191%2Fsites%2Fprd-manage-8f90a%2Fversions%2Ff23ffb760db99ea6
+[debug] [2025-09-17T09:30:49.115Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/channels/live/releases {}
+[debug] [2025-09-17T09:31:54.654Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/channels/live/releases 200
+[debug] [2025-09-17T09:31:54.654Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/prd-manage-8f90a/channels/live/releases {"name":"projects/786298647191/sites/prd-manage-8f90a/channels/live/releases/1758101449062000","version":{"name":"projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-09-17T09:30:41.003484Z","createUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"},"finalizeTime":"2025-09-17T09:30:46.047046Z","finalizeUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"}},"type":"DEPLOY","releaseTime":"2025-09-17T09:30:49.062Z","releaseUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"}}
+[debug] [2025-09-17T09:31:54.655Z] [hosting] release: {"name":"projects/786298647191/sites/prd-manage-8f90a/channels/live/releases/1758101449062000","version":{"name":"projects/786298647191/sites/prd-manage-8f90a/versions/f23ffb760db99ea6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-09-17T09:30:41.003484Z","createUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"},"finalizeTime":"2025-09-17T09:30:46.047046Z","finalizeUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"}},"type":"DEPLOY","releaseTime":"2025-09-17T09:30:49.062Z","releaseUser":{"email":"dhsastri5@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKcM_PlF33dVchO_CAyeVlq9byl8wINkbWnWmgpdTUDRyROvXoG"}}
+[info] +  hosting[prd-manage-8f90a]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/prd-manage-8f90a/overview
+[info] Hosting URL: https://prd-manage-8f90a.web.app
+[debug] [2025-09-17T09:32:07.871Z] Error: Timed out.
+    at Timeout._onTimeout (C:\Users\admin\AppData\Roaming\npm\node_modules\firebase-tools\lib\utils.js:273:49)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-09-17T09:32:27.481Z] ----------------------------------------------------------------------
+[debug] [2025-09-17T09:32:27.485Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\admin\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js emulators:start
+[debug] [2025-09-17T09:32:27.485Z] CLI Version:   14.14.0
+[debug] [2025-09-17T09:32:27.486Z] Platform:      win32
+[debug] [2025-09-17T09:32:27.486Z] Node Version:  v22.17.1
+[debug] [2025-09-17T09:32:27.486Z] Time:          Wed Sep 17 2025 15:02:27 GMT+0530 (India Standard Time)
+[debug] [2025-09-17T09:32:27.486Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-17T09:32:27.825Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-09-17T09:32:27.826Z] > authorizing via signed-in user (dhsastri5@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2025-09-17T09:32:27.842Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-09-17T09:32:27.843Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-09-17T09:32:27.843Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5000}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[warn] !  emulators: It seems that you are running multiple instances of the emulator suite for project prd-manage-8f90a. This may result in unexpected behavior. 
+[debug] [2025-09-17T09:32:27.857Z] [hub] writing locator at C:\Users\admin\AppData\Local\Temp\hub-prd-manage-8f90a.json
+[debug] [2025-09-17T09:32:27.884Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:32:27.884Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:32:27.886Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites 
+[debug] [2025-09-17T09:32:40.823Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites 200
+[debug] [2025-09-17T09:32:40.823Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/prd-manage-8f90a/sites {"sites":[{"name":"projects/prd-manage-8f90a/sites/prd-manage-8f90a","defaultUrl":"https://prd-manage-8f90a.web.app","type":"DEFAULT_SITE"}]}
+[debug] [2025-09-17T09:32:40.824Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:32:40.824Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:32:40.824Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config [none]
+[debug] [2025-09-17T09:33:41.565Z] *** [apiv2] error from fetch(https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config, {"headers":{},"method":"GET"}): FetchError: request to https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config failed, reason: socket hang up
+[debug] [2025-09-17T09:33:41.566Z] fetchWebSetup error: FirebaseError: Failed to make request to https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a/webApps/-/config
+[warn] !  hosting: Using web app configuration from cache. 
+[debug] [2025-09-17T09:33:41.575Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:33:41.575Z] Checked if tokens are valid: true, expires at: 1758104994847
+[debug] [2025-09-17T09:33:41.576Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a [none]
+[debug] [2025-09-17T09:33:42.998Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a 200
+[debug] [2025-09-17T09:33:42.998Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/prd-manage-8f90a {"projectId":"prd-manage-8f90a","projectNumber":"786298647191","displayName":"prd manage","name":"projects/prd-manage-8f90a","resources":{"hostingSite":"prd-manage-8f90a"},"state":"ACTIVE","etag":"1_5ce798f9-2e54-4506-b68f-0be4e43ac4b0"}
+[info] i  hosting[prd-manage-8f90a]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] +  hosting[prd-manage-8f90a]: Local server: http://127.0.0.1:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5000\u001b[22m\u001b[24m"}}
+[warn] !  emulators: The Emulator UI is not starting, either because none of the running emulators have a UI component or the Emulator UI cannot determine the Project ID. Pass the --project flag to specify a project. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting, either because none of the running emulators have a UI component or the Emulator UI cannot determine the Project ID. Pass the --project flag to specify a project."}}
+[debug] [2025-09-17T09:33:43.055Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5000 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [17/Sep/2025:09:33:52 +0000] "GET / HTTP/1.1" 200 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [17/Sep/2025:09:33:52 +0000] \"GET / HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [17/Sep/2025:09:33:56 +0000] "GET /favicon.ico HTTP/1.1" 304 - "http://127.0.0.1:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [17/Sep/2025:09:33:56 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[info] i  hosting: 127.0.0.1 - - [17/Sep/2025:09:34:14 +0000] "GET /Department.html HTTP/1.1" 304 - "http://127.0.0.1:5000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [17/Sep/2025:09:34:14 +0000] \"GET /Department.html HTTP/1.1\" 304 - \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0\""}}
+[debug] [2025-09-17T10:11:02.884Z] Received signal SIGHUP 1

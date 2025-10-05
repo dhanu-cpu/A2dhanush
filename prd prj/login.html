@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaFinance Pro - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .logo::before {
+            content: '◼';
+            color: #007bff;
+            margin-right: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #auth-btn {
+            background-color: #007bff;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        #auth-btn:hover {
+            background-color: #0056b3;
+        }
+        .toggle-text {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .toggle-text a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: left;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">CinemaFinance Pro</div>
+        <h2 class="text-2xl font-bold mb-6 text-gray-800" id="form-title">Login</h2>
+        
+        <form id="auth-form">
+            <input type="email" id="email-input" placeholder="Email" required>
+            <input type="password" id="password-input" placeholder="Password" required>
+            
+            <p class="error-message" id="error-msg"></p>
+
+            <button type="submit" id="auth-btn">Log In</button>
+        </form>
+
+        <div class="toggle-text">
+            Don't have an account? <a href="#" id="toggle-link">Sign Up</a>
+        </div>
+    </div><script type="module">
+        // Import necessary Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        
+        // Firebase configuration - Replace with your own
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGxLNfziHr4S9qB4LK3JBmDI1TTfRxEXg",
+            authDomain: "prd-manage-8f90a.firebaseapp.com",
+            projectId: "prd-manage-8f90a",
+            storageBucket: "prd-manage-8f90a.firebasestorage.app",
+            messagingSenderId: "786298647191",
+            appId: "1:786298647191:web:8b60721582c5531b4c2fd2",
+            measurementId: "G-Y8KBYFBDC4"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        
+        // Get DOM elements
+        const authForm = document.getElementById('auth-form');
+        const emailInput = document.getElementById('email-input');
+        const passwordInput = document.getElementById('password-input');
+        const authBtn = document.getElementById('auth-btn');
+        const toggleLink = document.getElementById('toggle-link');
+        const formTitle = document.getElementById('form-title');
+        const errorMsg = document.getElementById('error-msg');
+        
+        let isLogin = true;
+        
+        // Toggle between Login and Sign Up views
+        toggleLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            if (isLogin) {
+                formTitle.textContent = 'Login';
+                authBtn.textContent = 'Log In';
+                toggleLink.textContent = 'Sign Up';
+            } else {
+                formTitle.textContent = 'Sign Up';
+                authBtn.textContent = 'Sign Up';
+                toggleLink.textContent = 'Log In';
+            }
+            errorMsg.style.display = 'none';
+        });
+        
+        // Handle form submission
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            const password = passwordInput.value;
+        
+            errorMsg.textContent = '';
+            errorMsg.style.display = 'none';
+        
+            try {
+                if (isLogin) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    console.log('User logged in successfully!');
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    console.log('User signed up successfully!');
+                }
+                // Redirect to the main dashboard page upon success
+                window.location.href = 'index.html'; 
+            } catch (error) {
+                let errorMessage = "An unknown error occurred.";
+                switch (error.code) {
+                    case 'auth/invalid-email':
+                        errorMessage = 'Invalid email address format.';
+                        break;
+                    case 'auth/user-not-found':
+                    case 'auth/wrong-password':
+                        errorMessage = 'Invalid email or password.';
+                        break;
+                    case 'auth/email-already-in-use':
+                        errorMessage = 'This email is already in use. Try logging in.';
+                        break;
+                    case 'auth/weak-password':
+                        errorMessage = 'Password must be at least 6 characters.';
+                        break;
+                    default:
+                        errorMessage = error.message;
+                        break;
+                }
+                console.error('Authentication error:', error);
+                errorMsg.textContent = errorMessage;
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaFinance Pro - Financial Reports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to override or extend Tailwind for specific elements */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand::before {
+            content: '◼'; /* Placeholder for logo */
+            color: #007bff;
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-item {
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .nav-item a {
+            text-decoration: none;
+            color: #555;
+            padding: 5px 0;
+        }
+        /* Active nav item for Reports page */
+        .nav-item.active-reports a {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+        }
+        /* Active nav item for other pages (from previous context, kept for completeness) */
+        .nav-item.active-dashboard a,
+        .nav-item.active-departments a,
+        .nav-item.active-expenses a {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+        }
+        .nav-button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        .nav-button svg {
+            margin-right: 5px;
+        }
+        .user-icon {
+            margin-left: 20px;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* Report Cards Grid */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        @media (min-width: 768px) {
+            .reports-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .report-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .report-card-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .report-card-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Budget vs Actual styles */
+        .budget-vs-actual-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .budget-vs-actual-item:last-child {
+            margin-bottom: 0;
+        }
+        .budget-vs-actual-item-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .budget-vs-actual-item-label span:first-child {
+            font-weight: 500;
+        }
+        .budget-vs-actual-item-label .percentage {
+            font-weight: 600;
+        }
+        .budget-vs-actual-item-bar {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .budget-vs-actual-item-progress {
+            height: 100%;
+            border-radius: 5px;
+        }
+        .progress-green { background-color: #28a745; }
+        .progress-red { background-color: #dc3545; }
+        .progress-gray { background-color: #6c757d; } /* Default/neutral color */
+
+        /* Expense Categories styles */
+        .expense-category-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .expense-category-item:last-child {
+            margin-bottom: 0;
+        }
+        .expense-category-item-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .expense-category-item-label span:first-child {
+            font-weight: 500;
+        }
+        .expense-category-item-label .amount {
+            font-weight: 600;
+            color: #333;
+        }
+        .expense-category-item-bar {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .expense-category-item-progress {
+            height: 100%;
+            background-color: #007bff; /* Primary blue for expense categories */
+            border-radius: 5px;
+        }
+
+        /* Financial Summary styles */
+        .financial-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .summary-item {
+            background-color: #f5f7fa; /* Lighter background for summary items */
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Subtle inner shadow */
+        }
+        .summary-item .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .summary-item .label {
+            font-size: 14px;
+            color: #777;
+        }
+        .summary-item .value.green { color: #28a745; }
+        .summary-item .value.orange { color: #ffc107; }
+        .summary-item .value.blue { color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">
+            CinemaFinance Pro
+        </div>
+        <div class="navbar-nav">
+            <div class="nav-item"><a href="Dashboard.html">Dashboard</a></div>
+            <div class="nav-item"><a href="Departments.html">Departments</a></div>
+            <div class="nav-item"><a href="Expenses.html">Expenses</a></div>
+            <div class="nav-item active-reports"><a href="Reports.html">Reports</a></div>
+            <a href="Expenses.html" class="nav-button add-expense-btn-navbar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+                Add Expense
+            </a>
+            <div class="user-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Financial Reports</h1>
+            <p>Comprehensive financial analysis and insights</p>
+        </div>
+
+        <div class="reports-grid">
+            <!-- Budget vs Actual Card -->
+            <div class="report-card">
+                <div class="report-card-header">Budget vs Actual</div>
+                <div class="report-card-subtitle">Department-wise budget comparison</div>
+                <div id="budgetVsActualContent">
+                    <!-- Content will be dynamically loaded here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Expense Categories Card -->
+            <div class="report-card">
+                <div class="report-card-header">Expense Categories</div>
+                <div class="report-card-subtitle">Top spending categories</div>
+                <div id="expenseCategoriesContent">
+                    <!-- Content will be dynamically loaded here by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Summary Card -->
+        <div class="report-card">
+            <div class="report-card-header">Financial Summary</div>
+            <div class="report-card-subtitle">Key financial metrics and projections</div>
+            <div id="financialSummaryContent" class="financial-summary-grid">
+                <!-- Content will be dynamically loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Data Store (Simulated) ---
+            // In a real application, this data would come from a backend database (e.g., Firestore)
+            // and would be dynamically updated. For this example, we'll use a static JS object.
+            let appData = {
+                departments: [
+                    { name: 'Production', budgeted: 800000, actual: 650000 },
+                    { name: 'Post-Production', budgeted: 400000, actual: 280000 },
+                    { name: 'Cast & Crew', budgeted: 600000, actual: 580000 },
+                    { name: 'Equipment', budgeted: 350000, actual: 320000 },
+                    // Add more departments as needed
+                ],
+                expenseCategories: [
+                    { name: 'Equipment Rental', amount: 450000 },
+                    { name: 'Cast & Crew', amount: 380000 },
+                    { name: 'Location Fees', amount: 280000 },
+                    { name: 'Post-Production', amount: 220000 },
+                    // Add more categories as needed
+                ],
+                summary: {
+                    projectedCompletion: 87,
+                    dailyBurnRate: 85000,
+                    activeDepartments: 8
+                }
+            };
+
+            // --- Elements for rendering ---
+            const budgetVsActualContent = document.getElementById('budgetVsActualContent');
+            const expenseCategoriesContent = document.getElementById('expenseCategoriesContent');
+            const financialSummaryContent = document.getElementById('financialSummaryContent');
+
+            // --- Render Functions ---
+
+            function renderBudgetVsActual() {
+                budgetVsActualContent.innerHTML = ''; // Clear previous content
+                appData.departments.forEach(dept => {
+                    const percentage = (dept.actual / dept.budgeted) * 100;
+                    let progressClass = 'progress-gray'; // Default
+                    if (percentage >= 90) {
+                        progressClass = 'progress-red';
+                    } else if (percentage >= 70) {
+                        progressClass = 'progress-orange'; // Using orange for warning, similar to previous pages
+                    } else {
+                        progressClass = 'progress-green';
+                    }
+
+                    const itemHtml = `
+                        <div class="budget-vs-actual-item">
+                            <div class="budget-vs-actual-item-label">
+                                <span>${dept.name}</span>
+                                <span class="percentage" style="color: ${percentage >= 90 ? '#dc3545' : (percentage >= 70 ? '#ffc107' : '#28a745')};">${percentage.toFixed(0)}%</span>
+                            </div>
+                            <div class="budget-vs-actual-item-bar">
+                                <div class="budget-vs-actual-item-progress ${progressClass}" style="width: ${Math.min(percentage, 100)}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                    budgetVsActualContent.insertAdjacentHTML('beforeend', itemHtml);
+                });
+            }
+
+            function renderExpenseCategories() {
+                expenseCategoriesContent.innerHTML = ''; // Clear previous content
+                // Sort categories by amount for "Top spending categories"
+                const sortedCategories = [...appData.expenseCategories].sort((a, b) => b.amount - a.amount);
+
+                // Find the maximum amount to calculate relative bar widths
+                const maxAmount = sortedCategories.length > 0 ? sortedCategories[0].amount : 1;
+
+                sortedCategories.forEach(category => {
+                    const barWidth = (category.amount / maxAmount) * 100;
+                    const itemHtml = `
+                        <div class="expense-category-item">
+                            <div class="expense-category-item-label">
+                                <span>${category.name}</span>
+                                <span class="amount">$${category.amount.toLocaleString()}</span>
+                            </div>
+                            <div class="expense-category-item-bar">
+                                <div class="expense-category-item-progress" style="width: ${barWidth}%;"></div>
+                            </div>
+                        </div>
+                    `;
+                    expenseCategoriesContent.insertAdjacentHTML('beforeend', itemHtml);
+                });
+            }
+
+            function renderFinancialSummary() {
+                financialSummaryContent.innerHTML = ''; // Clear previous content
+
+                const projectedCompletionHtml = `
+                    <div class="summary-item">
+                        <div class="value green">${appData.summary.projectedCompletion}%</div>
+                        <div class="label">Projected Completion</div>
+                    </div>
+                `;
+                const dailyBurnRateHtml = `
+                    <div class="summary-item">
+                        <div class="value orange">$${appData.summary.dailyBurnRate.toLocaleString()}</div>
+                        <div class="label">Daily Burn Rate</div>
+                    </div>
+                `;
+                const activeDepartmentsHtml = `
+                    <div class="summary-item">
+                        <div class="value blue">${appData.summary.activeDepartments}</div>
+                        <div class="label">Active Departments</div>
+                    </div>
+                `;
+                financialSummaryContent.insertAdjacentHTML('beforeend', projectedCompletionHtml);
+                financialSummaryContent.insertAdjacentHTML('beforeend', dailyBurnRateHtml);
+                financialSummaryContent.insertAdjacentHTML('beforeend', activeDepartmentsHtml);
+            }
+
+            // --- Initial Render ---
+            renderBudgetVsActual();
+            renderExpenseCategories();
+            renderFinancialSummary();
+
+            // --- Simulate Data Changes (for demonstration only) ---
+            // In a real application, these changes would come from user interactions
+            // on other pages (like "Add Expense" or "Manage Budget") or a backend.
+            // For now, let's simulate a change after a few seconds.
+
+            // Example: Update Production's actual spent after 5 seconds
+            // setTimeout(() => {
+            //     const productionDept = appData.departments.find(d => d.name === 'Production');
+            //     if (productionDept) {
+            //         productionDept.actual += 50000; // Simulate more spending
+            //         console.log('Simulating update: Production spent increased.');
+            //         renderBudgetVsActual(); // Re-render the affected section
+            //     }
+            // }, 5000);
+
+            // Example: Add a new expense category after 10 seconds
+            // setTimeout(() => {
+            //     appData.expenseCategories.push({ name: 'Marketing Campaign', amount: 150000 });
+            //     console.log('Simulating update: New expense category added.');
+            //     renderExpenseCategories(); // Re-render the affected section
+            // }, 10000);
+
+            // Example: Update active departments after 15 seconds
+            // setTimeout(() => {
+            //     appData.summary.activeDepartments = 9;
+            //     console.log('Simulating update: Active departments increased.');
+            //     renderFinancialSummary(); // Re-render the affected section
+            // }, 15000);
+
+            // --- Integration with "Add Expense" (from previous context) ---
+            // This part assumes the "Add Expense" modal is part of a larger single-page app
+            // or that data is persisted and reloaded. For this specific HTML file,
+            // we'll demonstrate how adding an expense *could* update the reports,
+            // but it would require more sophisticated state management or a backend.
+
+            // To make this page dynamic with data from "Add Expense" or "Manage Budget"
+            // from other "pages" (which are currently separate HTML files), you would need:
+            // 1. A backend database (e.g., Firestore) to store all expenses and budget data.
+            // 2. JavaScript on *each* page to fetch the latest data from the database
+            //    and re-render the relevant sections.
+            // 3. When an expense is added or a budget is managed, the changes are written
+            //    to the database, and then all "listening" pages would update.
+
+            // For now, I've kept the data static in `appData` for this page.
+            // To truly reflect changes from other "pages", you'd replace `appData`
+            // with a mechanism to fetch and react to real-time database updates.
+        });
+    </script>
+</body>
+</html>
